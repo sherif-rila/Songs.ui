@@ -1,14 +1,492 @@
-<div class="playlist-box">
-            <h3>🎵 Rilasherif all Playlist</h3>
-            <div id="playlist">
-                <!-- Ride or Die Song added here for all users -->
-                <div class="song-item" onclick="playPresetSong('nallaru po', 'Nallaru Po.mp3')">
-    <span>Nallaru Po.mp3</span> ▶
-                </div>
-                </div>
-                <div class="song-item" onclick="playPresetSong('Kannukulla', 'Kannukulla.mp3')">
-    <span>Kannukulla.mp3</span> ▶
-                </div>
-            </div>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Mermaid Mommy 🧜‍♀️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:linear-gradient(180deg,#020c2d,#06456a,#087f91);
+ color:white;
+ font-family:'Poppins',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(circle at 20% 30%,#55eaff55,transparent 25%),
+ radial-gradient(circle at 80% 60%,#ed8cff33,transparent 30%);
+ animation:glow 6s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes glow{
+ to{filter:hue-rotate(50deg);opacity:.5}
+}
+
+.bubble{
+ position:fixed;
+ bottom:-40px;
+ border:1px solid #ffffff77;
+ background:#ffffff22;
+ border-radius:50%;
+ animation:rise linear infinite;
+ pointer-events:none;
+ z-index:0;
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) translateX(40px);opacity:0}
+}
+
+.star{
+ position:fixed;
+ color:#fff7b0;
+ animation:twinkle 2s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.3)}
+}
+
+header{
+ text-align:center;
+ padding:30px 12px;
+ position:relative;
+ z-index:2;
+}
+
+header h1{
+ font-size:clamp(25px,6vw,43px);
+ color:#a9f9ff;
+ text-shadow:0 0 20px #00dfff;
+}
+
+header p{color:#ffd7f2;margin-top:8px}
+
+.language{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ margin:15px;
+ position:relative;
+ z-index:3;
+}
+
+.language button,.controls button{
+ border:none;
+ border-radius:30px;
+ padding:12px 22px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:15px;
+ background:linear-gradient(135deg,#ff8dca,#9472ff);
+ color:white;
+ box-shadow:0 0 15px #d98cff55;
+ transition:.3s;
+}
+
+button:hover{transform:scale(1.08)}
+
+.language button.selected{
+ background:linear-gradient(135deg,#00d5d9,#3868db);
+ box-shadow:0 0 22px #00eaff;
+}
+
+.book-area{
+ width:min(92%,650px);
+ margin:25px auto;
+ perspective:1600px;
+ position:relative;
+ z-index:2;
+}
+
+.book{
+ background:linear-gradient(140deg,#f0fcff,#c5efff);
+ color:#164765;
+ border-radius:12px;
+ border-left:12px solid #168caa;
+ min-height:550px;
+ box-shadow:15px 25px 45px #0009,
+ inset 5px 0 12px #0002;
+ transform:rotateY(-3deg);
+ overflow:hidden;
+}
+
+.page{
+ display:none;
+ min-height:550px;
+ padding:35px 27px;
+ text-align:center;
+ animation:pageIn .7s ease;
+}
+
+.page.active{display:block}
+
+@keyframes pageIn{
+ from{opacity:0;transform:rotateY(12deg) translateX(30px)}
+ to{opacity:1;transform:rotateY(0) translateX(0)}
+}
+
+.cover{
+ background:linear-gradient(145deg,#063d69,#087f9d,#37246d);
+ color:white;
+}
+
+.cover h2{color:#ffe6a5}
+
+.cover .story{color:#fff}
+
+.illustration{
+ font-size:65px;
+ margin:28px 0;
+ filter:drop-shadow(0 0 12px #56eaff);
+ animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+.page h2{
+ font-size:25px;
+ color:#057b9c;
+ margin:12px 0 20px;
+}
+
+.page p{
+ font-family:'Baloo Thambi 2',sans-serif;
+ font-size:19px;
+ line-height:2;
+ text-align:left;
+ white-space:pre-line;
+}
+
+.cover p{text-align:center;color:white}
+
+.quote{
+ color:#ce559c;
+ font-weight:bold;
+ text-align:center!important;
+ margin:20px 0;
+ font-size:21px!important;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:25px;
+ position:relative;
+ z-index:2;
+}
+
+.page-number{
+ text-align:center;
+ color:#bafaff;
+ position:relative;
+ z-index:2;
+}
+
+footer{
+ text-align:center;
+ padding:30px 10px;
+ color:#d2faff;
+ position:relative;
+ z-index:2;
+}
+
+#music{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ z-index:5;
+ border:none;
+ border-radius:50%;
+ width:48px;
+ height:48px;
+ background:#e57acb;
+ color:white;
+ font-size:20px;
+ cursor:pointer;
+}
+
+@media(max-width:500px){
+ .book{min-height:610px}
+ .page{min-height:610px;padding:25px 18px}
+ .page p{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🧜🏻‍♀️ My Mermaid Mommy 💗</h1>
+<p>𓇼 A Magical Love Story 𓇼</p>
+</header>
+
+<div class="language">
+<button id="ta" class="selected" onclick="setLang('ta')">தமிழ் 🇱🇰</button>
+<button id="en" onclick="setLang('en')">English 🇬🇧</button>
+</div>
+
+<div class="book-area">
+<div class="book" id="book">
+
+<section class="page active cover">
+<div class="illustration">🧜🏻‍♀️🫧🐚</div>
+<h2 class="title"></h2>
+<p class="subtitle"></p>
+<div class="illustration">🦋🌙✨</div>
+<p class="story"></p>
+</section>
+
+<section class="page">
+<div class="illustration">🌊🐚🪸</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">🧜🏻‍♀️👑🫧</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">🥺💗🦋</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">🌅🤴🏻🌊</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">🙈🎀💞</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">🐬🪼🪸🌙</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page">
+<div class="illustration">👑💙💍</div>
+<h2></h2><p></p>
+</section>
+
+<section class="page cover">
+<div class="illustration">🧜🏻‍♀️💗🤴🏻</div>
+<h2></h2><p></p>
+<div class="illustration">💎🫂🌊</div>
+</section>
+
+</div>
+</div>
+
+<div class="controls">
+<button onclick="prev()">⬅ Previous</button>
+<button onclick="next()">Next Page ➜</button>
+</div>
+
+<div class="page-number" id="number"></div>
+
+<footer>
+💗 Made with Love 💗<br>
+For My Special Mermaid Mommy 🧜🏻‍♀️
+</footer>
+
+<button id="music" onclick="toggleMusic()">🎵</button>
+
+<script>
+
+const translations={
+
+ta:[
+["கடலின் தேவதை","ஒரு அழகான காதல் கதை... 🌊","For My Special Mermaid 👑"],
+["பக்கம் 01 – மாய உலகம்",
+"ஆழமான நீலக்கடலுக்கு நடுவில் அழகான ஒரு மாய உலகம் இருந்தது. 🐚🪸\n\nஅந்த உலகத்தில் வண்ண வண்ண மீன்களும் 🐠🐟, மின்னும் முத்துக்களும் 🦪💎, அழகான பட்டாம்பூச்சிகளும் 🦋 இருந்தன."],
+
+["பக்கம் 02 – அழகான தேவதை",
+"அந்த மாய உலகத்தில் ஒரு அழகான குட்டி கடல் கன்னி வாழ்ந்து வந்தாள். 🧜🏻‍♀️👑\n\nஅவளுடைய தலைமுடி நிலவைப் போல மின்னியது. 🌙✨ அவளுடைய கண்கள் கடலின் நீல நிறத்தைப் போல அழகாக இருந்தன. 🩵"],
+
+["பக்கம் 03 – அவளுடைய ஆசை",
+"அவளுக்கு ஒரு அழகான ஆசை இருந்தது... 🥺💗\n\nதன்னைக் குழந்தையைப் போலக் கொஞ்சுகிற, தன்னை உலகத்திலேயே அதிகமாக நேசிக்கிற ஒருவரைச் சந்திக்க வேண்டும் என்று ஆசைப்பட்டாள். 🫂💕"],
+
+["பக்கம் 04 – இளவரசனின் வருகை",
+"ஒருநாள் ஒரு அழகான இளவரசன் அவளுடைய மாயக் கடல் உலகத்திற்கு வந்தான். 🤴🏻🌊\n\nஅந்தக் கடல் கன்னியைப் பார்த்ததும் அவன் மனதில் ஒரே ஒரு எண்ணம்தான் வந்தது...\n\n“இவள் என்னுடைய உலகத்தின் மிக அழகான அதிசயம்!” 😍"],
+
+["பக்கம் 05 – முதல் காதல்",
+"அவன் அவளைப் பார்த்து, “என் குட்டி Mermaid, நீ எப்போதும் இப்படியே சந்தோஷமாக இருக்க வேண்டும். உன் கண்ணில் கண்ணீர் வராமல் நான் பார்த்துக்கொள்வேன்” என்றான். 🥹❤️\n\nஅதைக் கேட்ட கடல் கன்னி வெட்கப்பட்டு முகத்தை மறைத்தாள். 🙈🎀"],
+
+["பக்கம் 06 – காதல் உலகம்",
+"அன்றிலிருந்து அவளுடைய கடல் உலகம் இன்னும் அழகானது. 🐬🪼🪸\n\nநிலவும் அவளுக்காக மின்னியது. 🌙⭐\n\nமீன்களும் அவளுக்காக நடனமாடின. 🐠💃🏻\n\nஅலைகளும் அவளுக்காகப் பாடின. 🌊🎶"],
+
+["பக்கம் 07 – அழகான வாக்குறுதி",
+"கடைசியில் அந்த இளவரசன் அவளிடம் ஒரு வாக்குறுதி கொடுத்தான்...\n\n“நீ கடலின் ராணியாக இரு... நான் உன்னுடைய இதயத்தின் ராஜாவாக இருக்கிறேன்!” 👑💙"],
+
+["கதையின் முடிவு",
+"ஒவ்வொரு கடலிலும் ஆயிரம் முத்துக்கள் இருக்கலாம்... 🐚💎\n\nஆனால் என் உலகத்தில் ஒரே ஒரு முத்துதான்.\n\nஅது நீதான், என் குட்டி Mermaid! 🥹💗\n\nஎன்றென்றும் உன்னுடன்... ❤️"]
+],
+
+en:[
+["The Mermaid Princess","A Beautiful Magical Love Story... 🌊","For My Special Mermaid 👑"],
+
+["Chapter 01 – The Magical Ocean",
+"Deep in the middle of the beautiful blue ocean, there was a magical kingdom. 🐚🪸\n\nIt was filled with colorful fish 🐠🐟, shining pearls 🦪💎 and beautiful butterflies. 🦋"],
+
+["Chapter 02 – The Beautiful Mermaid",
+"In that magical kingdom lived a beautiful little mermaid. 🧜🏻‍♀️👑\n\nHer hair sparkled like the moon. 🌙✨ Her eyes were as beautiful as the blue ocean. 🩵"],
+
+["Chapter 03 – Her Little Dream",
+"She had one beautiful dream... 🥺💗\n\nShe wished to meet someone who would pamper her like a little child and love her more than anything in the world. 🫂💕"],
+
+["Chapter 04 – The Prince Arrives",
+"One beautiful day, a handsome prince entered her magical ocean kingdom. 🤴🏻🌊\n\nThe moment he saw the mermaid, one thought filled his heart...\n\n“She is the most beautiful wonder in my world!” 😍"],
+
+["Chapter 05 – The First Promise",
+"He looked at her and said, “My little Mermaid, I want you to always be happy. I will do my best to never let tears fall from your eyes.” 🥹❤️\n\nThe little mermaid blushed and shyly hid her face. 🙈🎀"],
+
+["Chapter 06 – A World of Love",
+"From that day, her ocean kingdom became even more beautiful. 🐬🪼🪸\n\nThe moon sparkled for her. 🌙⭐\n\nThe little fish danced for her. 🐠💃🏻\n\nAnd the waves sang beautiful songs for her. 🌊🎶"],
+
+["Chapter 07 – A Magical Promise",
+"Finally, the prince made her a beautiful promise...\n\n“You be the Queen of the Ocean... and I will be the King of your heart!” 👑💙"],
+
+["The End – Forever Love",
+"There may be thousands of pearls in the ocean... 🐚💎\n\nBut in my world, there is only one precious pearl.\n\nAnd that pearl is YOU, my little Mermaid! 🥹💗\n\nForever and Always... ❤️"]
+]
+
+};
+
+let lang='ta';
+let current=0;
+const pages=document.querySelectorAll('.page');
+
+function setLang(language){
+ lang=language;
+
+ document.getElementById('ta').classList.toggle('selected',lang==='ta');
+ document.getElementById('en').classList.toggle('selected',lang==='en');
+
+ document.querySelector('.title').textContent=translations[lang][0][0];
+ document.querySelector('.subtitle').textContent=translations[lang][0][1];
+ document.querySelector('.story').textContent=translations[lang][0][2];
+
+ for(let i=1;i<pages.length-1;i++){
+  const data=translations[lang][i];
+  pages[i].querySelector('h2').textContent=data[0];
+  pages[i].querySelector('p').textContent=data[1];
+ }
+
+ const last=translations[lang][8];
+ pages[8].querySelector('h2').textContent=last[0];
+ pages[8].querySelector('p').textContent=last[1];
+
+ show();
+}
+
+function show(){
+ pages.forEach((p,i)=>p.classList.toggle('active',i===current));
+
+ document.getElementById('number').textContent=
+  `✧ ${current+1} / ${pages.length} ✧`;
+}
+
+function next(){
+ if(current<pages.length-1){
+  current++;
+  show();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  show();
+ }
+}
+
+/* Keyboard navigation */
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')next();
+ if(e.key==='ArrowLeft')prev();
+});
+
+/* Bubbles */
+for(let i=0;i<35;i++){
+ let b=document.createElement('div');
+ b.className='bubble';
+ let size=Math.random()*22+8;
+ b.style.width=size+'px';
+ b.style.height=size+'px';
+ b.style.left=Math.random()*100+'vw';
+ b.style.animationDuration=(Math.random()*9+7)+'s';
+ b.style.animationDelay=Math.random()*10+'s';
+ document.body.appendChild(b);
+}
+
+/* Stars */
+for(let i=0;i<35;i++){
+ let s=document.createElement('div');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.animationDelay=Math.random()*3+'s';
+ document.body.appendChild(s);
+}
+
+/* Optional ambient music */
+let audioContext=null;
+let oscillator=null;
+let gain=null;
+let playing=false;
+
+function toggleMusic(){
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(!playing){
+   oscillator=audioContext.createOscillator();
+   gain=audioContext.createGain();
+   oscillator.type='sine';
+   oscillator.frequency.value=261.63;
+   gain.gain.value=.025;
+   oscillator.connect(gain);
+   gain.connect(audioContext.destination);
+   oscillator.start();
+   playing=true;
+   document.getElementById('music').textContent='🔊';
+  }else{
+   oscillator.stop();
+   oscillator=null;
+   playing=false;
+   document.getElementById('music').textContent='🎵';
+  }
+ }catch(e){
+  alert('Audio is not supported in this browser.');
+ }
+}
+
+setLang('ta');
+
+</script>
+</body>
+            </html>
